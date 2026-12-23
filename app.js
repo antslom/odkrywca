@@ -90,6 +90,7 @@ function home() {
   ${top ? `<a class="today" href="#/film/${esc(top.id)}">${pic(top, true)}<div class="txt"><p>Odkrycie dnia · ${esc(world(top.w).name)}</p><h2>${esc(top.title)}</h2><p>${esc(chName(top))}</p><span class="btn">${ICON.play} Oglądaj</span></div></a>` : '<p class="empty">Nie ma jeszcze filmów w wybranych językach. Rodzic może to zmienić w swoim panelu.</p>'}
   ${row('Oglądaj dalej', cont)}
   <section><div class="head"><h2>Wybierz świat</h2></div><nav class="worlds">${ws.map(w => `<a class="world" href="#/swiat/${w.id}">${WORLD_ART[w.id]}<b>${w.name}</b><small>${progress(w.list)}</small></a>`).join('')}</nav></section>
+  ${row('Wielkie opowieści', mix(daily(vis.filter(v => v.set), 'set')).slice(0, 14), '#/opowiesci')}
   ${ws.map(w => row(w.name, mix(daily(w.list)).slice(0, 14), `#/swiat/${w.id}`)).join('')}
   <footer></footer></div>`;
 }
@@ -115,6 +116,7 @@ function hits() {
   return r.length ? `<div class="grid">${r.map(card).join('')}</div>` : `<p class="empty">Nic takiego tu nie ma. Spróbuj innego słowa.</p>`;
 }
 const searchView = () => `<div class="wrap">${bar('Szukaj')}<br><input class="field" id="q" type="search" placeholder="Czego szukasz?" autocomplete="off" value="${esc(query)}"><br><br><div id="hits">${hits()}</div><footer></footer></div>`;
+const setView = () => `<div class="wrap">${bar('Wielkie opowieści')}<br><div class="grid">${visible().filter(v => v.set).map(card).join('')}</div><footer></footer></div>`;
 function favView() {
   const l = db.fav.map(find).filter(Boolean);
   return `<div class="wrap">${bar('Ulubione')}<br>${l.length ? `<div class="grid">${l.map(card).join('')}</div>` : '<p class="empty">Stuknij serce pod filmem, a znajdziesz go tutaj.</p>'}<footer></footer></div>`;
@@ -309,6 +311,7 @@ function render(keep) {
     : page === 'swiat' ? worldView(a, b)
     : page === 'film' ? watchView(a)
     : page === 'szukaj' ? searchView()
+    : page === 'opowiesci' ? setView()
     : page === 'ulubione' ? favView()
     : page === 'rodzic' ? (unlocked ? parentView() : gateView())
     : home();
